@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-insert-initial-data" author="developer">
+        <!-- Админ пользователь -->
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="email" value="admin@example.com"/>
+            <column name="password" value="$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi."/> <!-- password -->
+            <column name="first_name" value="Админ"/>
+            <column name="last_name" value="Админович"/>
+            <column name="role" value="ADMIN"/>
+            <column name="is_enabled" value="true"/>
+        </insert>
+
+        <!-- Тестовый пользователь -->
+        <insert tableName="users">
+            <column name="username" value="user"/>
+            <column name="email" value="user@example.com"/>
+            <column name="password" value="$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi."/> <!-- password -->
+            <column name="first_name" value="Иван"/>
+            <column name="last_name" value="Иванов"/>
+            <column name="role" value="USER"/>
+            <column name="is_enabled" value="true"/>
+        </insert>
+
+        <!-- Второй тестовый пользователь -->
+        <insert tableName="users">
+            <column name="username" value="testuser"/>
+            <column name="email" value="testuser@example.com"/>
+            <column name="password" value="$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi."/> <!-- password -->
+            <column name="first_name" value="Петр"/>
+            <column name="last_name" value="Петров"/>
+            <column name="role" value="USER"/>
+            <column name="is_enabled" value="true"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
