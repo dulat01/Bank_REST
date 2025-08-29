@@ -46,6 +46,7 @@ public class User implements UserDetails {
     private Role role;
     
     @Column(name = "is_enabled")
+    @Builder.Default
     private boolean enabled = true;
     
     @Column(name = "created_at")
@@ -55,6 +56,7 @@ public class User implements UserDetails {
     private LocalDateTime updatedAt;
     
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @Builder.Default
     private List<Card> cards = new ArrayList<>();
     
     @PrePersist

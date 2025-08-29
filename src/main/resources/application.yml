@@ -38,3 +38,30 @@ springdoc:
     path: /api-docs
   swagger-ui:
     path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: always
+  info:
+    env:
+      enabled: true
+  health:
+    mail:
+      enabled: false
+
+info:
+  app:
+    name: Bank Cards Management System
+    description: Система управления банковскими картами
+    version: 1.0.0
+    author: Bank Development Team
+  build:
+    java-version: 17
+    spring-boot: 3.2.0
