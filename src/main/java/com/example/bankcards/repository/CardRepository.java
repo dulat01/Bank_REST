@@ -31,4 +31,23 @@ public interface CardRepository extends JpaRepository<Card, Long> {
     List<Card> findByOwnerAndIdIn(User owner, List<Long> cardIds);
     
     boolean existsByCardNumber(String cardNumber);
+    
+    // Методы для администратора
+    Page<Card> findByStatus(CardStatus status, Pageable pageable);
+    
+    @Query("SELECT c FROM Card c WHERE " +
+           "(c.maskedNumber LIKE %:search% OR CAST(c.id AS string) LIKE %:search% OR " +
+           "LOWER(c.owner.firstName) LIKE LOWER(%:search%) OR " +
+           "LOWER(c.owner.lastName) LIKE LOWER(%:search%) OR " +
+           "LOWER(c.owner.username) LIKE LOWER(%:search%))")
+    Page<Card> findBySearch(@Param("search") String search, Pageable pageable);
+    
+    @Query("SELECT c FROM Card c WHERE c.status = :status AND " +
+           "(c.maskedNumber LIKE %:search% OR CAST(c.id AS string) LIKE %:search% OR " +
+           "LOWER(c.owner.firstName) LIKE LOWER(%:search%) OR " +
+           "LOWER(c.owner.lastName) LIKE LOWER(%:search%) OR " +
+           "LOWER(c.owner.username) LIKE LOWER(%:search%))")
+    Page<Card> findByStatusAndSearch(@Param("status") CardStatus status, 
+                                   @Param("search") String search, 
+                                   Pageable pageable);
 }
