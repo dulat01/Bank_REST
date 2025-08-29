@@ -88,11 +88,12 @@ public class CardService {
         
         Page<Card> cardPage;
         
-        if (search != null && !search.trim().isEmpty()) {
-            // Для поиска по всем картам нужен отдельный метод в репозитории
-            cardPage = cardRepository.findAll(pageable);
+        if (search != null && !search.trim().isEmpty() && status != null) {
+            cardPage = cardRepository.findByStatusAndSearch(status, search.trim(), pageable);
+        } else if (search != null && !search.trim().isEmpty()) {
+            cardPage = cardRepository.findBySearch(search.trim(), pageable);
         } else if (status != null) {
-            cardPage = cardRepository.findAll(pageable);
+            cardPage = cardRepository.findByStatus(status, pageable);
         } else {
             cardPage = cardRepository.findAll(pageable);
         }
